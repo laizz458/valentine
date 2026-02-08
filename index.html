@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veux-tu être ma Valentine, ma chérie ? ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 4em;
+      margin: 0;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+      animation: glow 2s infinite alternate;
+    }
+    h2 {
+      font-size: 2.5em;
+      margin: 20px 0;
+    }
+    .buttons {
+      margin-top: 40px;
+    }
+    button {
+      font-size: 2em;
+      padding: 15px 40px;
+      margin: 0 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    #oui {
+      background: #ff4757;
+      color: white;
+    }
+    #oui:hover {
+      transform: scale(1.2);
+      background: #ff6b81;
+    }
+    #non {
+      background: #57606f;
+      color: white;
+      position: relative;
+    }
+    #non:hover {
+      position: absolute;
+      left: calc(50% + 100px); /* change pour le faire fuir plus loin si tu veux */
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff9a9e; }
+      to { text-shadow: 0 0 30px #ff4757; }
+    }
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-20vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <h1>Ma puce ❤️</h1>
+  <h2>Veux-tu être ma Valentine ?</h2>
+
+  <div class="buttons">
+    <button id="oui" onclick="alert('YAAAAAAY ! Je t\'aime trop fort, tu es la meilleure ! 🥰💕 On va passer la plus belle Saint-Valentin !')">OUI !</button>
+    <button id="non">Non</button>
+  </div>
+
+  <script>
+    // Cœurs qui flottent
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 1 + 1.5) + 'em';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    // Le bouton Non fuit vraiment (plus fun)
+    const nonBtn = document.getElementById('non');
+    nonBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 200);
+      const y = Math.random() * (window.innerHeight - 100);
+      nonBtn.style.left = x + 'px';
+      nonBtn.style.top = y + 'px';
+      nonBtn.style.position = 'absolute';
+    });
+  </script>
+
+</body>
+</html>
